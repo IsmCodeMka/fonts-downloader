@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fonts">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#14102e">
+<title>Fonts Downloader — free game fonts</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#14102e;color:#fff;
+    background-image:radial-gradient(600px 300px at 15% -5%,#5b2ee5aa,transparent),radial-gradient(600px 300px at 90% 0%,#e52e8baa,transparent),radial-gradient(700px 400px at 50% 110%,#2e9de566,transparent);
+    min-height:100vh;padding:calc(14px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom))}
+  .wrap{max-width:980px;margin:0 auto}
+  h1{font-size:clamp(30px,7vw,52px);margin:6px 0 2px;line-height:1.05;
+    background:linear-gradient(90deg,#ff5f6d,#ffc371,#7CFC00,#00c6ff,#b06ab3);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:#cfc9ff;margin:0 0 14px;font-size:16px}
+  .note{background:#ffffff14;border:1px solid #ffffff2a;border-radius:14px;padding:10px 12px;font-size:14px;color:#e8e4ff;margin-bottom:14px}
+  .note b{color:#ffd166}
+  .controls{position:sticky;top:calc(6px + env(safe-area-inset-top));z-index:5;background:#1d1842ee;backdrop-filter:blur(8px);
+    border:1px solid #ffffff26;border-radius:18px;padding:12px;margin-bottom:14px}
+  input[type=search],input[type=text]{width:100%;padding:13px 14px;border-radius:12px;border:2px solid #ffffff33;background:#0f0c26;color:#fff;font-size:17px;outline:none}
+  input:focus{border-color:#00c6ff}
+  .row{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+  .row label{font-size:14px;color:#cfc9ff;white-space:nowrap}
+  .row input[type=text]{flex:1;min-width:160px}
+  input[type=range]{flex:1;min-width:110px;accent-color:#ff5f6d;height:32px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .chip{border:2px solid #ffffff33;background:#ffffff12;color:#fff;border-radius:999px;padding:8px 13px;font-size:15px;cursor:pointer}
+  .chip.on{background:linear-gradient(90deg,#ff5f6d,#b06ab3);border-color:transparent;font-weight:700}
+  .count{color:#cfc9ff;font-size:14px;margin:2px 2px 10px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+  .card{background:#ffffff10;border:1px solid #ffffff24;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px}
+  .card h2{margin:0;font-size:19px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .fav{background:none;border:none;font-size:22px;cursor:pointer;padding:2px 4px;line-height:1}
+  .badges{display:flex;gap:6px;flex-wrap:wrap}
+  .badge{font-size:12px;background:#00c6ff26;border:1px solid #00c6ff55;color:#bdefff;border-radius:999px;padding:2px 8px}
+  .badge.gd{background:#ffd1662b;border-color:#ffd16688;color:#ffe3a3;font-weight:700}
+  .desc{font-size:13px;color:#cfc9ff;margin:0}
+  .preview{background:#0f0c26;border-radius:12px;padding:14px 10px;text-align:center;overflow-wrap:anywhere;line-height:1.25;min-height:74px;display:flex;align-items:center;justify-content:center}
+  .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+  .btn{flex:1;text-align:center;text-decoration:none;border:none;cursor:pointer;border-radius:12px;padding:12px 8px;font-size:15px;font-weight:700;white-space:nowrap}
+  .dl{background:linear-gradient(90deg,#00c853,#00c6ff);color:#04150a}
+  .ttf{background:#ffd166;color:#241a00}
+  .css{background:#ffffff1c;color:#fff;border:1px solid #ffffff33}
+  .empty{text-align:center;color:#cfc9ff;padding:34px 10px;font-size:17px}
+  .how{margin-top:22px;background:#ffffff10;border:1px solid #ffffff24;border-radius:18px;padding:16px;font-size:15px;line-height:1.55;color:#e8e4ff}
+  .how h2{margin:0 0 8px;font-size:20px}
+  .how li{margin:4px 0}
+  .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(80px);
+    background:#00c853;color:#04150a;font-weight:700;border-radius:999px;padding:11px 18px;transition:transform .25s;z-index:9;max-width:92vw;text-align:center}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  footer{color:#9d96d6;font-size:13px;text-align:center;margin-top:18px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🔤 Fonts Downloader</h1>
+  <p class="sub">Free fonts for games, videos &amp; thumbnails. Search, preview your words, download!</p>
+  <div class="note">🎮 Looking for the <b>Geometry Dash font</b>? The real one (Pusab) is not free, so it is <b>not</b> hosted here.
+    Search <b>“geometry dash”</b> — the ⭐ Geometry Dash style fonts below are the closest free alternatives.</div>
+
+  <div class="controls">
+    <input id="q" type="search" placeholder="🔎 Search fonts… try: geometry dash, pixel, horror" autocomplete="off">
+    <div class="row">
+      <label for="previewText">Preview:</label>
+      <input id="previewText" type="text" value="Geometry Dash!" maxlength="60">
+    </div>
+    <div class="row">
+      <label for="size">Size</label>
+      <input id="size" type="range" min="16" max="72" value="36">
+      <span id="sizeVal">36px</span>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>😢 No fonts found.<br>Try “geometry dash”, “pixel” or tap All.</div>
+
+  <div class="how">
+    <h2>⬇️ How to download &amp; use a font</h2>
+    <ol>
+      <li>Tap <b>Download</b> — it opens the font’s official Google Fonts page. Tap <b>Get font → Download all</b> to get the ZIP.</li>
+      <li>Some fonts also have a <b>TTF</b> button — that downloads the font file directly from the official google/fonts GitHub.</li>
+      <li><b>Windows:</b> unzip, right-click the .ttf → Install. <b>Mac:</b> double-click the .ttf → Install Font.</li>
+      <li><b>iPhone/iPad:</b> save the .ttf in Files, then use a font-installer app (or import it into your editing app if it supports custom fonts).</li>
+      <li>For a website, tap <b>Copy CSS</b> and paste it into your page.</li>
+    </ol>
+  </div>
+  <footer>All fonts listed are free/open fonts from Google Fonts (SIL Open Font License or Apache License).<br>
+  This site does not host font files — downloads go to Google Fonts / the official google/fonts GitHub.</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* categories: gd = Geometry Dash style, game, pixel, bold, cute, horror */
+const CATS = [
+  ["all","🌈 All"],["gd","⭐ Geometry Dash style"],["game","🎮 Game"],["pixel","👾 Pixel"],
+  ["bold","💪 Bold"],["cute","🧁 Cute"],["horror","👻 Horror"],["fav","❤️ Favourites"]
+];
+const CAT_LABEL = {gd:"⭐ Geometry Dash style",game:"🎮 Game",pixel:"👾 Pixel",bold:"💪 Bold",cute:"🧁 Cute",horror:"👻 Horror"};
+/* ttf = direct file in the official google/fonts GitHub repo (only where the path is a known static file) */
+const FONTS = [
+  {name:"Bungee",cats:["gd","game","bold"],desc:"Chunky sign letters — a top free Geometry Dash-style pick.",tags:"geometry dash pusab gd chunky blocky title",ttf:"ofl/bungee/Bungee-Regular.ttf"},
+  {name:"Luckiest Guy",cats:["gd","game","cute"],desc:"Bouncy cartoon letters, very close to the GD vibe.",tags:"geometry dash pusab gd cartoon bouncy",ttf:"apache/luckiestguy/LuckiestGuy-Regular.ttf"},
+  {name:"Titan One",cats:["gd","game","bold"],desc:"Big fat rounded letters for game titles.",tags:"geometry dash pusab gd fat rounded title",ttf:"ofl/titanone/TitanOne-Regular.ttf"},
+  {name:"Lilita One",cats:["gd","game","bold"],desc:"Tall chunky display letters, great for thumbnails.",tags:"geometry dash pusab gd chunky thumbnail"},
+  {name:"Sigmar One",cats:["gd","game","bold"],desc:"Super heavy poster letters.",tags:"geometry dash gd heavy poster"},
+  {name:"Changa One",cats:["gd","game","bold"],desc:"Strong slanted game-title letters.",tags:"geometry dash gd title strong"},
+  {name:"Russo One",cats:["gd","game"],desc:"Techy square letters, like a racing game logo.",tags:"geometry dash gd tech racing square"},
+  {name:"Bangers",cats:["game","cute"],desc:"Comic-book POW! letters.",tags:"comic pow superhero cartoon",ttf:"ofl/bangers/Bangers-Regular.ttf"},
+  {name:"Righteous",cats:["game","bold"],desc:"Smooth futuristic game letters.",tags:"future smooth logo",ttf:"ofl/righteous/Righteous-Regular.ttf"},
+  {name:"Audiowide",cats:["game"],desc:"Retro sci-fi / arcade letters.",tags:"sci-fi arcade retro space",ttf:"ofl/audiowide/Audiowide-Regular.ttf"},
+  {name:"Orbitron",cats:["game"],desc:"Spaceship computer letters.",tags:"space sci-fi robot future"},
+  {name:"Racing Sans One",cats:["game","bold"],desc:"Fast slanted racing letters.",tags:"racing fast car speed"},
+  {name:"Faster One",cats:["game"],desc:"Letters with speed lines — zoom!",tags:"speed fast racing lines"},
+  {name:"Black Ops One",cats:["game","bold"],desc:"Army / shooter game letters.",tags:"army military shooter stencil"},
+  {name:"Bungee Shade",cats:["game","bold"],desc:"Bungee with a 3D shadow built in.",tags:"3d shadow chunky title"},
+  {name:"Press Start 2P",cats:["pixel","game"],desc:"Classic arcade pixel letters.",tags:"arcade retro 8bit minecraft pixel",ttf:"ofl/pressstart2p/PressStart2P-Regular.ttf"},
+  {name:"VT323",cats:["pixel"],desc:"Old computer terminal pixel letters.",tags:"terminal retro computer pixel",ttf:"ofl/vt323/VT323-Regular.ttf"},
+  {name:"Pixelify Sans",cats:["pixel","cute"],desc:"Friendly modern pixel letters.",tags:"pixel minecraft friendly"},
+  {name:"Silkscreen",cats:["pixel"],desc:"Tiny clean pixel letters.",tags:"pixel tiny clean retro",ttf:"ofl/silkscreen/Silkscreen-Regular.ttf"},
+  {name:"DotGothic16",cats:["pixel"],desc:"Dotted Japanese arcade letters.",tags:"pixel dot arcade japanese"},
+  {name:"Jersey 10",cats:["pixel","game"],desc:"Sporty pixel jersey numbers & letters.",tags:"pixel sport jersey number"},
+  {name:"Anton",cats:["bold"],desc:"Tall strong poster letters.",tags:"poster strong tall youtube",ttf:"ofl/anton/Anton-Regular.ttf"},
+  {name:"Archivo Black",cats:["bold"],desc:"Clean extra-bold letters for thumbnails.",tags:"thumbnail youtube clean bold",ttf:"ofl/archivoblack/ArchivoBlack-Regular.ttf"},
+  {name:"Bebas Neue",cats:["bold"],desc:"Tall movie-poster letters.",tags:"movie poster tall clean",ttf:"ofl/bebasneue/BebasNeue-Regular.ttf"},
+  {name:"Alfa Slab One",cats:["bold"],desc:"Super thick slab letters.",tags:"thick slab poster western",ttf:"ofl/alfaslabone/AlfaSlabOne-Regular.ttf"},
+  {name:"Rubik Mono One",cats:["bold"],desc:"Giant square block letters.",tags:"square block giant mono",ttf:"ofl/rubikmonoone/RubikMonoOne-Regular.ttf"},
+  {name:"Passion One",cats:["bold","game"],desc:"Bold condensed title letters.",tags:"title bold condensed"},
+  {name:"Fredoka",cats:["cute","game"],desc:"Soft rounded friendly letters.",tags:"rounded friendly soft kids"},
+  {name:"Baloo 2",cats:["cute"],desc:"Round bubbly letters.",tags:"bubbly round kids cute"},
+  {name:"Chewy",cats:["cute"],desc:"Chewy cartoon bubble letters.",tags:"cartoon bubble kids fun"},
+  {name:"Patrick Hand",cats:["cute"],desc:"Neat handwriting letters.",tags:"handwriting neat school",ttf:"ofl/patrickhand/PatrickHand-Regular.ttf"},
+  {name:"Gaegu",cats:["cute"],desc:"Silly marker handwriting.",tags:"marker handwriting silly kids"},
+  {name:"Short Stack",cats:["cute"],desc:"Cute kid handwriting.",tags:"kids handwriting cute school"},
+  {name:"Comic Neue",cats:["cute"],desc:"A nicer comic-sans style font.",tags:"comic sans funny meme"},
+  {name:"Caveat",cats:["cute"],desc:"Fast pen handwriting.",tags:"handwriting pen signature"},
+  {name:"Creepster",cats:["horror"],desc:"Drippy monster letters.",tags:"scary monster halloween drippy",ttf:"ofl/creepster/Creepster-Regular.ttf"},
+  {name:"Nosifer",cats:["horror"],desc:"Blood-drip horror letters.",tags:"blood drip scary halloween vampire",ttf:"ofl/nosifer/Nosifer-Regular.ttf"},
+  {name:"Eater",cats:["horror"],desc:"Rotting zombie letters.",tags:"zombie scary halloween rotten"},
+  {name:"Butcherman",cats:["horror"],desc:"Sharp slasher-movie letters.",tags:"slasher scary halloween sharp"},
+  {name:"Pirata One",cats:["horror","game"],desc:"Pirate / gothic blackletter.",tags:"pirate gothic medieval tattoo"},
+  {name:"Metal Mania",cats:["horror","game"],desc:"Heavy-metal band letters.",tags:"metal rock band sharp"}
+];
+
+/* Load previews from Google Fonts (the only external dependency). */
+(function loadPreviews(){
+  const fams = FONTS.map(f => "family=" + encodeURIComponent(f.name).replace(/%20/g,"+")).join("&");
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = "https://fonts.googleapis.com/css2?" + fams + "&display=swap";
+  document.head.appendChild(link);
+})();
+
+const $ = id => document.getElementById(id);
+let activeCat = "all";
+let favs = new Set();
+try { favs = new Set(JSON.parse(localStorage.getItem("fonts-downloader-favs") || "[]")); } catch(e) {}
+
+function saveFavs(){ try { localStorage.setItem("fonts-downloader-favs", JSON.stringify([...favs])); } catch(e){} }
+function specimenUrl(name){ return "https://fonts.google.com/specimen/" + encodeURIComponent(name).replace(/%20/g,"+"); }
+function ttfUrl(path){ return "https://raw.githubusercontent.com/google/fonts/main/" + path; }
+function esc(s){ return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+let toastTimer = null;
+function toast(msg){
+  const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+function renderChips(){
+  $("chips").innerHTML = CATS.map(([id,label]) =>
+    `<button class="chip${id===activeCat?" on":""}" data-cat="${id}">${label}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => { activeCat = b.dataset.cat; renderChips(); render(); }));
+}
+
+function matches(f, q){
+  if (activeCat === "fav" && !favs.has(f.name)) return false;
+  if (activeCat !== "all" && activeCat !== "fav" && !f.cats.includes(activeCat)) return false;
+  if (!q) return true;
+  const hay = (f.name + " " + f.desc + " " + f.tags + " " + f.cats.map(c => CAT_LABEL[c] || c).join(" ")).toLowerCase();
+  return q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
+}
+
+function render(){
+  const q = $("q").value.trim();
+  const text = $("previewText").value || "Preview";
+  const size = $("size").value;
+  $("sizeVal").textContent = size + "px";
+  const list = FONTS.filter(f => matches(f, q));
+  $("count").textContent = list.length + " font" + (list.length === 1 ? "" : "s") +
+    (activeCat === "gd" ? " — free Geometry Dash-style alternatives (not the real Pusab)" : "");
+  $("empty").hidden = list.length > 0;
+  $("grid").innerHTML = list.map(f => `
+    <article class="card">
+      <h2>${esc(f.name)}
+        <button class="fav" data-fav="${esc(f.name)}" aria-label="Favourite ${esc(f.name)}">${favs.has(f.name) ? "❤️" : "🤍"}</button>
+      </h2>
+      <div class="badges">${f.cats.map(c => `<span class="badge${c==="gd"?" gd":""}">${CAT_LABEL[c] || c}</span>`).join("")}</div>
+      <p class="desc">${esc(f.desc)} Free on Google Fonts.</p>
+      <div class="preview" style="font-family:'${esc(f.name)}',system-ui,sans-serif;font-size:${size}px">${esc(text)}</div>
+      <div class="btns">
+        <a class="btn dl" href="${specimenUrl(f.name)}" target="_blank" rel="noopener">⬇️ Download</a>
+        ${f.ttf ? `<a class="btn ttf" href="${ttfUrl(f.ttf)}" download target="_blank" rel="noopener">TTF file</a>` : ""}
+        <button class="btn css" data-css="${esc(f.name)}">Copy CSS</button>
+      </div>
+    </article>`).join("");
+
+  document.querySelectorAll("[data-fav]").forEach(b => b.addEventListener("click", () => {
+    const n = b.dataset.fav;
+    if (favs.has(n)) { favs.delete(n); toast("Removed " + n + " from favourites"); }
+    else { favs.add(n); toast("❤️ " + n + " saved to favourites"); }
+    saveFavs(); render();
+  }));
+  document.querySelectorAll("[data-css]").forEach(b => b.addEventListener("click", async () => {
+    const n = b.dataset.css;
+    const code = `@import url('https://fonts.googleapis.com/css2?family=${encodeURIComponent(n).replace(/%20/g,"+")}&display=swap');\nfont-family: '${n}', sans-serif;`;
+    try { await navigator.clipboard.writeText(code); toast("📋 CSS copied for " + n); }
+    catch(e) { toast(code); }
+  }));
+}
+
+$("q").addEventListener("input", render);
+$("previewText").addEventListener("input", render);
+$("size").addEventListener("input", render);
+renderChips();
+render();
+</script>
+</body>
+</html>
